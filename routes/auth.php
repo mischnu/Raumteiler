@@ -1,0 +1,72 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Auth\EmailVerificationNotificationController;
+use App\Http\Controllers\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Auth\InvitationController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\SocialLoginController;
+use App\Http\Controllers\Auth\VerifyEmailController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function () {
+    // Keine Selbstregistrierung: Konten entstehen nur über Einladungen.
+    Route::get('einladung/{token}', [InvitationController::class, 'show'])->name('invitation.show');
+    Route::post('einladung/{token}', [InvitationController::class, 'accept'])->middleware('throttle:10,1')->name('invitation.accept');
+    Route::post('einladung/{token}/passkey', [InvitationController::class, 'acceptWithPasskey'])->middleware('throttle:10,1')->name('invitation.accept-passkey');
+
+    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+        ->name('login');
+
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:10,1');
+
+    Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
+        ->name('password.request');
+
+    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+
+    Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
+        ->name('password.reset');
+
+    Route::post('reset-password', [NewPasswordController::class, 'store'])
+        ->name('password.store');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('verify-email', EmailVerificationPromptController::class)
+        ->name('verification.notice');
+
+    Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+
+    Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
+        ->name('password.confirm');
+
+    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
+
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+        ->name('logout');
+});
+
+// Social Login (Apple, Google, Microsoft)
+Route::get('auth/{provider}/redirect', [SocialLoginController::class, 'redirect'])
+    ->whereIn('provider', ['apple', 'google', 'microsoft'])
+    ->middleware('throttle:20,1')
+    ->name('social.redirect');
+Route::match(['get', 'post'], 'auth/{provider}/callback', [SocialLoginController::class, 'callback'])
+    ->whereIn('provider', ['apple', 'google', 'microsoft'])
+    ->middleware('throttle:20,1')
+    ->name('social.callback');
+Route::delete('auth/{provider}', [SocialLoginController::class, 'unlink'])
+    ->whereIn('provider', ['apple', 'google', 'microsoft'])
+    ->middleware('auth')
+    ->name('social.unlink');

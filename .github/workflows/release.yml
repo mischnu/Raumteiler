@@ -1,0 +1,94 @@
+# Raumteiler – eine Version testen, bauen und als Release auf GitHub anlegen.
+#
+# Auslösen:  Tag "v…" pushen. Der Tag muss zu VERSION passen, die Version in CHANGELOG.md und NEWS.md stehen.
+#            Noch einmal bauen: Actions → Release → "Run workflow" und dort den Tag auswählen.
+#
+# Benötigtes Secret (Settings → Secrets and variables → Actions):
+#   UPDATE_SIGNING_KEY  signiert Updates für installierte Apps (php deploy/sign.php key)
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Versionsnummer prüfen
+        run: bash deploy/check-version.sh "$GITHUB_REF_NAME"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, intl, sqlite3, pdo_sqlite, exif, sodium
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Sonst würden bestehende Installationen das Update ablehnen
+      - name: Signaturschlüssel prüfen
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: php deploy/sign.php check
+
+      - name: Abhängigkeiten
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci
+
+      - name: Frontend bauen
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          npm run build
+
+      - name: Tests
+        run: php artisan test
+
+  release:
+    name: Release auf GitHub
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, intl, exif, sodium
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Paket für Webhoster bauen
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          npm ci
+          deploy/package.sh dist
+
+      - name: Release mit Änderungsprotokoll und Paket anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash deploy/check-version.sh "$GITHUB_REF_NAME" > /tmp/notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --verify-tag --title "Version ${GITHUB_REF_NAME#v}" --notes-file /tmp/notes.md
+          gh release upload "$GITHUB_REF_NAME" dist/raumteiler-*.zip dist/raumteiler-*.json dist/installer.php $(ls dist/update.json 2>/dev/null) --clobber

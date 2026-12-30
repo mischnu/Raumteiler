@@ -1,0 +1,52 @@
+# Two imitated web hosts, only reachable from this computer. Used by test.sh.
+name: raumteiler-webspace
+
+x-web: &web
+  depends_on:
+    db:
+      condition: service_healthy
+  volumes:
+    - ../../dist:/package:ro
+
+services:
+  # The app next to the web folder, current PHP version
+  outside:
+    <<: *web
+    image: raumteiler-webspace:8.4
+    build: { context: ., args: { PHP_VERSION: '8.4' } }
+    environment: { APP_HOME: /home/kunde/raumteiler-app }
+    ports: ['127.0.0.1:8091:80']
+
+  # The app has to be inside the web folder, oldest supported PHP version
+  inside:
+    <<: *web
+    image: raumteiler-webspace:8.2
+    build: { context: ., args: { PHP_VERSION: '8.2' } }
+    environment: { APP_HOME: /home/kunde/html/raumteiler-app }
+    ports: ['127.0.0.1:8092:80']
+
+  # PHP too old for the app: the installer has to say so
+  old:
+    image: php:7.0-cli
+    command: php -S 0.0.0.0:80 -t /tmp/html
+    ports: ['127.0.0.1:8093:80']
+    volumes: ['../../dist/installer.php:/tmp/html/installer.php:ro']
+
+  # Stands in for GitHub
+  packages:
+    image: raumteiler-webspace:8.4
+    volumes: ['../../dist:/home/kunde/html:ro']
+
+  mail:
+    image: axllent/mailpit
+    ports: ['127.0.0.1:8094:8025']
+
+  db:
+    image: mariadb:11.4
+    environment: { MARIADB_ROOT_PASSWORD: webspace }
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 1s
+      timeout: 5s
+      retries: 60

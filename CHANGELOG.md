@@ -1,7 +1,6 @@
 # Changelog
 
 All notable changes to Raumteiler. Version numbers follow [Semantic Versioning](https://semver.org).
-To release: add a section here, set the same number in `VERSION`, then push the tag `v<number>`.
 
 ## 1.4.1
 

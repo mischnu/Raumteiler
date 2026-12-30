@@ -1,4 +1,4 @@
-# de-informal – Raumteiler duzt ihre Nutzer
+# de-informal – Raumteiler duzt seine Nutzer
 
 Die App läuft mit der Sprache `de-informal` und der Ausweichsprache `de`
 (`APP_LOCALE=de-informal`, `APP_FALLBACK_LOCALE=de`).

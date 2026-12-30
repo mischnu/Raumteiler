@@ -45,6 +45,14 @@ class AboutTest extends TestCase
             ->assertInertia(fn ($p) => $p->where('version.number', About::version()));
     }
 
+    public function test_links_the_source_code(): void
+    {
+        $this->get('/ueber')->assertInertia(fn ($p) => $p->where('sourceUrl', 'https://github.com/mischnu/Raumteiler'));
+
+        config(['app.source_url' => 'https://example.org/fork']);
+        $this->get('/ueber')->assertInertia(fn ($p) => $p->where('sourceUrl', 'https://example.org/fork'));
+    }
+
     public function test_full_license_texts(): void
     {
         $response = $this->get('/ueber/lizenzen.txt')->assertOk()->assertSee('Copyright The Inter Project Authors');

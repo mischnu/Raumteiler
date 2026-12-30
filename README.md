@@ -184,6 +184,6 @@ Neue Konten entstehen nur per **Einladung**. Auf der Einladungsseite wählt man 
 
 Copyright © 2026 Michael Schnuerer
 
-Raumteiler ist freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder (nach deiner Wahl) jeder späteren Version (`AGPL-3.0-or-later`). Du darfst die App nutzen, verändern und weitergeben. Gibst du sie weiter oder bietest du eine veränderte Version über das Internet an, musst du den Nutzern auch deren Quellcode unter derselben Lizenz anbieten. Raumteiler kommt ohne jede Gewährleistung.
+Raumteiler ist freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder (nach deiner Wahl) jeder späteren Version (`AGPL-3.0-or-later`). Du darfst die App nutzen, verändern und weitergeben. Gibst du sie weiter oder bietest du eine veränderte Version über das Internet an, musst du den Nutzern auch deren Quellcode unter derselben Lizenz anbieten. Die Seite „Über Raumteiler“ verlinkt ihn; die Adresse einer veränderten Version trägst du als `SOURCE_URL` in die `.env` ein. Raumteiler kommt ohne jede Gewährleistung.
 
 Die Lizenzen der enthaltenen Pakete zeigt die Seite „Über Raumteiler“ (`/ueber`).

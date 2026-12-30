@@ -142,4 +142,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Source code
+    |--------------------------------------------------------------------------
+    |
+    | Linked on the page "Über Raumteiler". Whoever runs a modified version has
+    | to offer its users that source (AGPL, section 13), so change it then.
+    |
+    */
+
+    'source_url' => env('SOURCE_URL') ?: 'https://github.com/mischnu/Raumteiler',
+
 ];

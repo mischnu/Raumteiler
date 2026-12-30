@@ -1,7 +1,6 @@
 # Neuigkeiten
 
-Was sich für die Nutzer ändert, kurz und in Du-Form. Admins sehen diese Punkte vor einem Update in der App.
-Jede Version braucht einen Abschnitt mit Aufzählung (technische Details stehen in `CHANGELOG.md`).
+Das ist neu in Raumteiler. Technische Details stehen im [Änderungsprotokoll](CHANGELOG.md).
 
 ## 1.4.1
 

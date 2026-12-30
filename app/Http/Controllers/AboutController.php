@@ -16,6 +16,7 @@ class AboutController extends Controller
         return Inertia::render('public/About', [
             // Not public: outdated installations should not be easy to find
             'version' => $request->user() ? ['number' => About::version(), 'revision' => About::revision()] : null,
+            'sourceUrl' => config('app.source_url'),
             'packages' => About::packages()->map(fn (array $p) => collect($p)->only(['name', 'kind', 'license', 'url'])),
         ]);
     }

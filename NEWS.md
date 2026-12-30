@@ -3,6 +3,11 @@
 Was sich für die Nutzer ändert, kurz und in Du-Form. Admins sehen diese Punkte vor einem Update in der App.
 Jede Version braucht einen Abschnitt mit Aufzählung (technische Details stehen in `CHANGELOG.md`).
 
+## 1.4.1
+
+- „Über Raumteiler“ verlinkt jetzt den Quellcode
+- Die Demo-Daten verwenden erfundene Orte
+
 ## 1.4.0
 
 - Wichtige Sicherheitsupdates

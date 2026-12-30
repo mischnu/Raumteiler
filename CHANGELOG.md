@@ -3,6 +3,11 @@
 All notable changes to Raumteiler. Version numbers follow [Semantic Versioning](https://semver.org).
 To release: add a section here, set the same number in `VERSION`, then push the tag `v<number>`.
 
+## 1.4.1
+
+- The page "Über Raumteiler" links to the source code; modified versions set their own address with `SOURCE_URL`
+- Demo data and the sample e-mail use made-up places
+
 ## 1.4.0
 
 - Security updates of the PHP and npm packages, most importantly for checking e-mail addresses

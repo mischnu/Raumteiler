@@ -11,7 +11,7 @@ interface Package {
     url: string | null;
 }
 
-const props = defineProps<{ version: { number: string; revision: string | null } | null; packages: Package[] }>();
+const props = defineProps<{ version: { number: string; revision: string | null } | null; sourceUrl: string; packages: Package[] }>();
 
 const credits = [
     { name: 'Inter', url: 'https://rsms.me/inter/', text: 'die Schrift von Rasmus Andersson und dem Inter-Projekt' },
@@ -49,7 +49,9 @@ const groups = computed(() =>
                     <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener" class="text-primary hover:underline"
                         >GNU Affero General Public License</a
                     >
-                    (Version 3 oder neuer), ohne jede Gewährleistung.
+                    (Version 3 oder neuer), ohne jede Gewährleistung. Du kannst dir den
+                    <a :href="sourceUrl" target="_blank" rel="noopener" class="text-primary hover:underline">Quellcode</a>
+                    ansehen, ihn verändern und weitergeben.
                 </p>
             </div>
 

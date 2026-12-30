@@ -13,7 +13,7 @@ class About
         return self::read(base_path('VERSION')) ?? '?';
     }
 
-    /** Short commit of the deployed build, null in local development (written by deploy.yml). */
+    /** Short commit of the deployed build, null in local development (written by the build). */
     public static function revision(): ?string
     {
         $commit = self::read(base_path('REVISION'));

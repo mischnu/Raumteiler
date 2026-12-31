@@ -13,7 +13,14 @@ import { CalendarCheck, CalendarDays, CheckCheck, Clock, Globe, Plus } from 'luc
 import { computed, ref } from 'vue';
 
 const props = defineProps<{
-    stats: { today: number; week: number; pendingApprovals: number | null; externalPending: number | null; myPending: number };
+    stats: {
+        today: number;
+        week: number;
+        pendingApprovals: number | null;
+        externalPending: number | null;
+        myBookings: number;
+        myPending: number;
+    };
     upcoming: Booking[];
     mine: Booking[];
 }>();
@@ -27,24 +34,47 @@ const show = (b: Booking) => {
     open.value = true;
 };
 
-const tiles = computed(() => [
-    { label: 'Belegungen heute', value: props.stats.today, icon: CalendarCheck, href: route('calendar') },
-    { label: 'diese Woche', value: props.stats.week, icon: CalendarDays, href: route('calendar') },
-    ...(props.stats.pendingApprovals !== null
-        ? [
-              { label: 'warten auf Freigabe', value: props.stats.pendingApprovals, icon: CheckCheck, href: route('approvals.index') },
-              { label: 'davon Gast-Anfragen', value: props.stats.externalPending ?? 0, icon: Globe, href: route('approvals.index') },
-          ]
-        : [
-              {
-                  label: 'meine vorgemerkten',
-                  value: props.stats.myPending,
-                  icon: Clock,
-                  href: route('bookings.index', { mine: 1, status: 'pending' }),
-              },
-              { label: 'meine Buchungen', value: props.mine.length, icon: CalendarCheck, href: route('bookings.index', { mine: 1 }) },
-          ]),
-]);
+// The labels continue the number above them, as in "1 Belegung heute"
+const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
+
+const tiles = computed(() => {
+    const { today, week, pendingApprovals, externalPending, myBookings, myPending } = props.stats;
+    const external = externalPending ?? 0;
+
+    return [
+        { label: plural(today, 'Belegung heute', 'Belegungen heute'), value: today, icon: CalendarCheck, href: route('calendar') },
+        { label: 'diese Woche', value: week, icon: CalendarDays, href: route('calendar') },
+        ...(pendingApprovals !== null
+            ? [
+                  {
+                      label: plural(pendingApprovals, 'wartet auf Freigabe', 'warten auf Freigabe'),
+                      value: pendingApprovals,
+                      icon: CheckCheck,
+                      href: route('approvals.index'),
+                  },
+                  {
+                      label: plural(external, 'davon Gast-Anfrage', 'davon Gast-Anfragen'),
+                      value: external,
+                      icon: Globe,
+                      href: route('approvals.index'),
+                  },
+              ]
+            : [
+                  {
+                      label: plural(myBookings, 'Buchung von mir', 'Buchungen von mir'),
+                      value: myBookings,
+                      icon: CalendarCheck,
+                      href: route('bookings.index', { mine: 1 }),
+                  },
+                  {
+                      label: 'vorgemerkt',
+                      value: myPending,
+                      icon: Clock,
+                      href: route('bookings.index', { mine: 1, status: 'pending' }),
+                  },
+              ]),
+    ];
+});
 </script>
 
 <template>

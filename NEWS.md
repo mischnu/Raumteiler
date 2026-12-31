@@ -2,6 +2,13 @@
 
 Das ist neu in Raumteiler. Technische Details stehen im [Änderungsprotokoll](CHANGELOG.md).
 
+## 1.4.2
+
+- Überschriften und die Zahlen in der Übersicht sind größer und fetter, wieder in der gewohnten Schrift
+- Die Texte unter den Zahlen in der Übersicht lesen sich jetzt wie ein Satz, zum Beispiel „1 Belegung heute“
+- Behoben: Mitglieder sahen in der Übersicht teils falsche Zahlen zu ihren eigenen Buchungen
+- Behoben: In Safari sahen die Ziffern in Datums- und Zeitfeldern anders aus als im übrigen Text
+
 ## 1.4.1
 
 - „Über Raumteiler“ verlinkt jetzt den Quellcode

@@ -2,6 +2,15 @@
 
 All notable changes to Raumteiler. Version numbers follow [Semantic Versioning](https://semver.org).
 
+## 1.4.2
+
+- Inter is the only typeface again, Bricolage Grotesque is removed
+- Main titles and dashboard numbers are larger and bolder
+- Dashboard: the labels continue the number above them, with singular and plural ("1 Belegung heute")
+- Fixed: the number of own bookings on the dashboard stopped at 8 and included rejected ones, the number of pending
+  ones included past bookings
+- Fixed: digits in date and time fields looked different from the rest of the text in Safari
+
 ## 1.4.1
 
 - The page "Über Raumteiler" links to the source code; modified versions set their own address with `SOURCE_URL`

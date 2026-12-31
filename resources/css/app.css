@@ -88,6 +88,14 @@ html {
     body {
         @apply bg-background text-foreground;
     }
+
+    /*
+     * Safari sets date and time fields in tabular figures, which gives the 1 of Inter a serif.
+     * Use the same figures as the surrounding text, like Tailwind does for the font family.
+     */
+    input {
+        font-variant-numeric: inherit;
+    }
 }
 
 /* ---------- FullCalendar an das Design anpassen ---------- */
@@ -270,24 +278,3 @@ html {
 }
 .page-prose strong { font-weight: 600; color: hsl(var(--foreground)); }
 .page-prose hr { border-color: hsl(var(--border)); }
-
-/*
- * Datums- und Zeitfelder: Chrome/Edge geben jedem Feldteil (Tag, Monat, Jahr, Stunde, Minute)
- * eine feste Breite für die breiteste Ziffer und etwas Innenabstand – das wirkt wie
- * Ziffern mit fester Breite. Wir verwenden überall proportionale Ziffern.
- */
-input::-webkit-datetime-edit,
-input::-webkit-datetime-edit-fields-wrapper,
-input::-webkit-datetime-edit-text {
-    font-variant-numeric: proportional-nums;
-}
-input::-webkit-datetime-edit-day-field,
-input::-webkit-datetime-edit-month-field,
-input::-webkit-datetime-edit-year-field,
-input::-webkit-datetime-edit-hour-field,
-input::-webkit-datetime-edit-minute-field {
-    font-variant-numeric: proportional-nums;
-    width: auto !important;
-    min-width: 0 !important;
-    padding-inline: 0 !important;
-}

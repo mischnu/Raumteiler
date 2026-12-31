@@ -29,20 +29,20 @@ const show = (b: Booking) => {
 
 const tiles = computed(() => [
     { label: 'Belegungen heute', value: props.stats.today, icon: CalendarCheck, href: route('calendar') },
-    { label: 'Diese Woche', value: props.stats.week, icon: CalendarDays, href: route('calendar') },
+    { label: 'diese Woche', value: props.stats.week, icon: CalendarDays, href: route('calendar') },
     ...(props.stats.pendingApprovals !== null
         ? [
-              { label: 'Warten auf Freigabe', value: props.stats.pendingApprovals, icon: CheckCheck, href: route('approvals.index') },
-              { label: 'Davon Gast-Anfragen', value: props.stats.externalPending ?? 0, icon: Globe, href: route('approvals.index') },
+              { label: 'warten auf Freigabe', value: props.stats.pendingApprovals, icon: CheckCheck, href: route('approvals.index') },
+              { label: 'davon Gast-Anfragen', value: props.stats.externalPending ?? 0, icon: Globe, href: route('approvals.index') },
           ]
         : [
               {
-                  label: 'Meine vorgemerkten',
+                  label: 'meine vorgemerkten',
                   value: props.stats.myPending,
                   icon: Clock,
                   href: route('bookings.index', { mine: 1, status: 'pending' }),
               },
-              { label: 'Meine Buchungen', value: props.mine.length, icon: CalendarCheck, href: route('bookings.index', { mine: 1 }) },
+              { label: 'meine Buchungen', value: props.mine.length, icon: CalendarCheck, href: route('bookings.index', { mine: 1 }) },
           ]),
 ]);
 </script>

@@ -89,7 +89,7 @@ const submit = () => form.post(route('public.request.store'), { preserveScroll: 
     <PublicLayout>
         <div class="mx-auto max-w-3xl">
             <div class="mb-6 space-y-1">
-                <h1 class="text-2xl font-semibold tracking-tight">Buchungsanfrage</h1>
+                <h1 class="break-words text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl">Buchungsanfrage</h1>
                 <p class="text-muted-foreground">Frag unverbindlich einen Termin an – wir melden uns per E-Mail bei dir.</p>
                 <p v-if="page.props.demoMode" class="text-sm text-amber-700 dark:text-amber-400">
                     Die App läuft gerade im Demo-Modus: Anfragen sind nur zum Ausprobieren, und du bekommst in der Regel keine E-Mails dazu.

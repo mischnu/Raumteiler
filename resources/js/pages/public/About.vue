@@ -15,7 +15,6 @@ const props = defineProps<{ version: { number: string; revision: string | null }
 
 const credits = [
     { name: 'Inter', url: 'https://rsms.me/inter/', text: 'die Schrift von Rasmus Andersson und dem Inter-Projekt' },
-    { name: 'Bricolage Grotesque', url: 'https://github.com/ateliertriay/bricolage', text: 'die Schrift der großen Titel von Mathieu Triay' },
     { name: 'Lucide', url: 'https://lucide.dev', text: 'die Symbole' },
     { name: 'Laravel', url: 'https://laravel.com', text: 'das Fundament auf dem Server' },
     { name: 'Vue und Inertia', url: 'https://vuejs.org', text: 'die Oberfläche' },

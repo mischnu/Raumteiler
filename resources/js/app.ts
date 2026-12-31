@@ -1,4 +1,3 @@
-import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource-variable/inter';
 import '../css/app.css';
 

@@ -10,7 +10,7 @@ interface Package {
     text: string;
 }
 
-const FONTS = ['@fontsource-variable/inter', '@fontsource-variable/bricolage-grotesque'];
+const FONTS = ['@fontsource-variable/inter'];
 // Generate CSS, so they don't show up as imported modules
 const CSS_TOOLS = ['tailwindcss', 'tailwindcss-animate'];
 

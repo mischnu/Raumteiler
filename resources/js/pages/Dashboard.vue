@@ -65,7 +65,7 @@ const tiles = computed(() => [
                                 ><component :is="t.icon" class="size-5"
                             /></span>
                             <div>
-                                <p class="font-display text-4xl proportional-nums leading-none">{{ t.value }}</p>
+                                <p class="text-2xl font-semibold leading-none">{{ t.value }}</p>
                                 <p class="mt-1 text-xs text-muted-foreground">{{ t.label }}</p>
                             </div>
                         </CardContent>

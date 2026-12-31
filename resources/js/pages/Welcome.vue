@@ -62,14 +62,14 @@ const priceText = (r: { price_per_hour?: string | null; price_per_day?: string |
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                 <div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                     <p class="text-sm font-medium text-white/80">{{ page.title }}</p>
-                    <h1 class="font-display text-4xl drop-shadow sm:text-5xl">{{ shared.props.houseName }}</h1>
+                    <h1 class="text-3xl font-semibold tracking-tight drop-shadow sm:text-4xl">{{ shared.props.houseName }}</h1>
                 </div>
             </div>
             <div class="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end">
                 <div class="space-y-3">
                     <template v-if="!page.cover">
                         <p class="text-sm font-medium text-primary">{{ page.title }}</p>
-                        <h1 class="font-display text-4xl sm:text-5xl">{{ shared.props.houseName }}</h1>
+                        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ shared.props.houseName }}</h1>
                     </template>
                     <p v-if="page.intro" class="max-w-2xl whitespace-pre-line text-muted-foreground">{{ page.intro }}</p>
                     <p v-if="props.address" class="flex items-center gap-1.5 text-sm text-muted-foreground">

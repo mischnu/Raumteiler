@@ -90,21 +90,6 @@ html {
     }
 }
 
-/*
- * Display font for the title of the home page, the main titles of the internal pages and
- * the numbers on the dashboard, set as in Intervals: extra bold and narrow.
- * The optical size follows the font size. Cap it at 48 ("opsz" 48) for anything larger,
- * the cuts above that are spaced too tightly.
- */
-@layer components {
-    .font-display {
-        font-family: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-        font-weight: 800;
-        font-stretch: 75%;
-        font-optical-sizing: auto;
-    }
-}
-
 /* ---------- FullCalendar an das Design anpassen ---------- */
 .fc {
     --fc-border-color: hsl(var(--border));
